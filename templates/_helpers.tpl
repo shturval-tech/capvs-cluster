@@ -227,7 +227,7 @@ kube-apiserver.yaml
 {{- $kv.interface -}}
 {{- else -}}
 {{- $sv := .Values.shturval | default dict -}}
-{{- $sv.vipInterface | default "eth0" -}}
+{{- $sv.vipInterface | default "" -}}
 {{- end -}}
 {{- end -}}
 

@@ -110,12 +110,13 @@ etcd:
   encryptionSeed: ""  # ЗАПОЛНИТЕ для нового кластера, если secure: true
 
 # Инициализация узлов (ShturvalInit / nci.json)
-# Интерфейс для kube-vip VIP; образы pause/kube-vip задаются в images.*
+# Сетевой интерфейс для kube-vip VIP; образы pause/kube-vip задаются в images.*
+# По умолчанию пусто => kube-vip выбирает интерфейс по default route.
+# Укажите явно (например, ens192), если автоопределение не подходит.
 # Без kube-vip VIP на API не поднимается при useExternalKubeAPILB: false.
 nodeInit:
   kubevip:
-    # Сетевой интерфейс на master-узле для kube-vip VIP (у VMware часто ens192 вместо eth0)
-    interface: "eth0"
+    interface: ""
 
 # Настройки для провайдера Cluster API Provider vSphere (CAPV)
 # Создаются: VSphereClusterIdentity (cluster-scoped) + Secret с креденшелами vCenter

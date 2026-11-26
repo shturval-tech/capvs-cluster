@@ -23,8 +23,9 @@ Shturval `ClusterConfig`. По смыслу — аналог `capsm-cluster`, н
 
 > **VIP API:** на control-plane в `/etc/std/nci.json` (ShturvalInit) задаётся
 > static Pod **kube-vip** с `vip_address` = `clusterAPI` (как в vSphere demo).
-> Без этого VIP не появляется. В `values` см. `nodeInit.kubevip.interface` (часто
-> `ens192` в госте VMware). `shturval-vip-provider` в management-кластере и
+> Без этого VIP не появляется. По умолчанию `nodeInit.kubevip.interface` пустой:
+> kube-vip выбирает интерфейс по default route. При необходимости укажите его
+> явно (часто `ens192` в госте VMware). `shturval-vip-provider` в management-кластере и
 > сервисы `shturval-vip` / `shturval-node-config` на стороне кластера — по
 > документации вашей версии Штурвала.
 
@@ -269,9 +270,9 @@ secret, CAPV подхватит новый пароль автоматическ
 
 1. **`clusterAPI` в `values.yaml`** совпадает с выданным подсетью IP и с тем,
    что ожидает `VSphereCluster.spec.controlPlaneEndpoint` / CAPI `Cluster`.
-2. **`nodeInit.kubevip.interface`** — на master `ip -br a` или `ip a`: имя интерфейса
-   в сторону нужной L2-сети (часто не `eth0`, а `ens192` / `ens160`). Укажите
-   в values и переустановите/обновите control plane.
+2. **`nodeInit.kubevip.interface`** — по умолчанию пустой: kube-vip выбирает
+   интерфейс по default route. Если задан явно, проверьте на master `ip -br a`
+   или `ip a` имя интерфейса в сторону нужной L2-сети (часто `ens192` / `ens160`).
 3. **Файл `/etc/std/nci.json`** на ноде (после bootstrap) и Pod `kube-vip` в
    `kube-system` на control-plane-ноде. Чарт кладёт nci и манифест kube-vip в
    `KubeadmControlPlane` при `useExternalKubeAPILB: false`.
